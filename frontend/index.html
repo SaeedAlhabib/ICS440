@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KFUPM Credential Verification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Academic Credential Verification</h1>
+  <p id="instInfo">Loading…</p>
+  <button id="connectBtn">Connect MetaMask</button> <span id="account"></span>
+  <div id="deployment" class="deploy">
+    <h2>Deployment (read live from the contract)</h2>
+    <table><tbody id="deployBody"><tr><td>Loading…</td></tr></tbody></table>
+  </div>
+</header>
+<nav><button data-tab="issue" class="active">Institution</button><button data-tab="verify">Verifier</button><button data-tab="history">History</button></nav>
+
+<section id="issue" class="tab active">
+  <h2>Issue credential</h2>
+  <div class="grid">
+    <label>Credential ID <input id="cId" placeholder="CRED-2026-001"></label>
+    <label>Holder wallet <input id="cHolder" placeholder="0x…"></label>
+    <label>Student name <input id="fName"></label>
+    <label>Student ID <input id="fSid"></label>
+    <label>Program <input id="fProgram"></label>
+    <label>Degree <input id="fDegree" placeholder="B.S."></label>
+    <label>Graduation date <input id="fDate" type="date"></label>
+    <label>GPA <input id="fGpa" placeholder="3.75"></label>
+  </div>
+  <button id="previewBtn">Preview salted hash</button>
+  <button id="issueBtn">Hash, sign &amp; issue</button>
+  <pre id="issueOut"></pre>
+  <div id="qrBox"></div>
+  <h2>Revoke credential</h2>
+  <div class="grid">
+    <label>Credential ID <input id="rId"></label>
+    <label>Reason <input id="rReason" placeholder="Issued in error"></label>
+  </div>
+  <button id="revokeBtn">Revoke</button>
+  <pre id="revokeOut"></pre>
+</section>
+
+<section id="verify" class="tab">
+  <h2>Verify credential</h2>
+  <p>Enter the credential ID (or scan its QR code) and the data the candidate presented. Only the hash is compared; the data never leaves your browser.</p>
+  <label>Credential ID / QR payload <input id="vId"></label>
+  <button id="scanBtn">Scan QR with camera</button>
+  <div id="reader"></div>
+  <div class="grid">
+    <label>Student name <input id="vName"></label>
+    <label>Student ID <input id="vSid"></label>
+    <label>Program <input id="vProgram"></label>
+    <label>Degree <input id="vDegree"></label>
+    <label>Graduation date <input id="vDate" type="date"></label>
+    <label>GPA <input id="vGpa"></label>
+  </div>
+  <button id="verifyBtn">Verify (free)</button>
+  <button id="verifyFeeBtn">Verify with on-chain receipt (pays fee)</button>
+  <div id="verifyOut"></div>
+</section>
+
+<section id="history" class="tab">
+  <h2>On-chain event history</h2>
+  <button id="historyBtn">Load events</button>
+  <table><thead><tr><th>Block</th><th>Event</th><th>Credential</th><th>Details</th><th>Tx</th></tr></thead><tbody id="historyBody"></tbody></table>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="params.js"></script>
+<script src="contract.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
